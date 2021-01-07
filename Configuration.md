@@ -7,8 +7,11 @@ The configuration file can be specify in the command line.
 ```
 [mqtt]
 server=tcp://127.0.0.1:1883
-keepalive=300
 topic=main_topic_of_daemon
+keepalive=300
+timeout=5
+qos=0
+retained=true
 
 [log]
 level=1
@@ -31,20 +34,22 @@ Specify the mqtt provider.
  - `topic` specify the topic (default value is defined by the daemon which use this library)
  - `keepalive` specify keepalive, in second (default 300)
  - `timeout` specify the timeout, in second (default 5)
+ - `qos` specify the qos (default 0)
+ - `retained` specify the retained option (default true)
  - `user` specify a user for mqtt authentication
  - `password` specify a password for mqtt authentication, not use if user is empty
 
 ## log section
-Describe the log file.
+Specify the log file or standard output.
  - `level` to define log level, 1 to 7 or FATAL|ERROR|WARNING|INFO|VERBOSE|DEBUG|TRACE (default 1)
  - `destination` to specify log destination cout, cerr, clog or a file (default cerr)
  - `module` to limit log on a source file
  - `function` to limit log on a single function
 
 ## mqttlog section
-Define
- - `enable` to specify log destination cout, cerr, clog or a file (default cerr)
- - `topic` to specify log destination cout, cerr, clog or a file (default cerr)
+To send log on mqtt provider.
+ - `enable` set true to activate this functionnality (default false)
+ - `topic` to specify the log topic (default logger/main_topic_of_daemon)
  - `level` to define log level, 1 to 7 or FATAL|ERROR|WARNING|INFO|VERBOSE|DEBUG|TRACE (default 1)
  - `module` to limit log on a source file
  - `function` to limit log on a single function
