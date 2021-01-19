@@ -7,6 +7,7 @@ The configuration file can be specify in the command line.
 ```
 [mqtt]
 server=tcp://127.0.0.1:1883
+id=client_id
 topic=main_topic_of_daemon
 keepalive=300
 timeout=5
@@ -31,6 +32,7 @@ function=
 ## mqtt section
 Specify the mqtt provider.
  - `server` to define mqtt server url (default tcp://127.0.0.1:1883)
+ - `id` set the mqtt client id (empty by default)
  - `topic` specify the topic (default value is defined by the daemon which use this library)
  - `keepalive` specify keepalive, in second (default 300)
  - `timeout` specify the timeout, in second (default 5)
