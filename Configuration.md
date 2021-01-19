@@ -32,7 +32,7 @@ function=
 ## mqtt section
 Specify the mqtt provider.
  - `server` to define mqtt server url (default tcp://127.0.0.1:1883)
- - `id` set the mqtt client id (empty by default)
+ - `id` to define a mqtt client id (empty by default)
  - `topic` specify the topic (default value is defined by the daemon which use this library)
  - `keepalive` specify keepalive, in second (default 300)
  - `timeout` specify the timeout, in second (default 5)
